@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadtrips — Events Gallery</title>
+
+  <!-- Fonts: Bebas Neue / Oswald / Anton for headings, Inter / Montserrat for labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Bebas+Neue&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="eventsstyle.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       ROADTRIPS / EVENTS GALLERY SECTION
+       A vintage motorsport-poster inspired showcase of event cards.
+  ============================================================= -->
+  <section class="roadtrips" aria-labelledby="roadtrips-heading">
+
+    <!-- Faint hand-drawn racing-themed background decoration -->
+    <div class="roadtrips__bg" aria-hidden="true">
+      <svg class="bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+        <!-- Abstract racing-track curve, left side -->
+        <path class="bg-stroke" d="M -50 700 C 150 600, 200 800, 400 650 S 700 450, 600 250 S 300 50, 500 -30"
+              fill="none" stroke="white" stroke-width="2"/>
+        <!-- Abstract scribble curve, right side -->
+        <path class="bg-stroke" d="M 1650 200 C 1450 280, 1500 100, 1300 180 S 1000 380, 1150 550 S 1450 750, 1250 850"
+              fill="none" stroke="white" stroke-width="2"/>
+        <!-- Long sweeping track line across the whole section -->
+        <path class="bg-stroke bg-stroke--thin" d="M -100 450 C 300 350, 600 550, 900 420 S 1300 280, 1700 400"
+              fill="none" stroke="white" stroke-width="1.2"/>
+        <!-- small scribble accents -->
+        <path class="bg-stroke bg-stroke--thin" d="M 120 120 q 40 -30 80 0 q 40 30 80 0" fill="none" stroke="white" stroke-width="1.5"/>
+        <path class="bg-stroke bg-stroke--thin" d="M 1380 760 q 40 -30 80 0 q 40 30 80 0" fill="none" stroke="white" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Heading -->
+    <header class="roadtrips__header">
+      <span class="roadtrips__line" aria-hidden="true"></span>
+      <h2 id="roadtrips-heading" class="roadtrips__title">Roadtrips</h2>
+      <span class="roadtrips__line" aria-hidden="true"></span>
+    </header>
+
+    <!-- Card grid -->
+    <div class="roadtrips__grid">
+
+      <!-- Card 1: Battle Underground -->
+      <article class="card" tabindex="0">
+        <div class="card__frame">
+          <div class="card__strip card__strip--stripes" aria-hidden="true"></div>
+          <div class="card__image-wrap">
+            <img class="card__image" src="bug-rap-about.jpg.jpeg" alt="Hip hop dancer performing on a dark stage under purple lighting" loading="lazy">
+          </div>
+        </div>
+        <h3 class="card__title">Battle<br>Underground</h3>
+        <span class="card__badge card__badge--pink">Hip Hop</span>
+      </article>
+
+      <!-- Card 2: Synchronicity -->
+      <article class="card" tabindex="0">
+        <div class="card__frame">
+          <div class="card__strip card__strip--wavy" aria-hidden="true"></div>
+          <div class="card__image-wrap">
+            <img class="card__image" src="synchro.jpg.jpeg" alt="Crowd dancing under blue concert lighting" loading="lazy">
+          </div>
+        </div>
+        <h3 class="card__title">Synchronicity</h3>
+        <span class="card__badge card__badge--purple">Music</span>
+      </article>
+
+      <!-- Card 3: Comic Kaun -->
+      <article class="card" tabindex="0">
+        <div class="card__frame">
+          <div class="card__strip card__strip--checker" aria-hidden="true"></div>
+          <div class="card__image-wrap">
+            <img class="card__image" src="comickaun.jpg.jpeg" alt="Retro microphone on a purple gradient background, stand-up comedy theme" loading="lazy">
+          </div>
+        </div>
+        <h3 class="card__title">Comic Kaun</h3>
+        <span class="card__badge card__badge--mint">Comedy</span>
+      </article>
+
+      <!-- Card 4: Junoon -->
+      <article class="card" tabindex="0">
+        <div class="card__frame">
+          <div class="card__strip card__strip--stripes" aria-hidden="true"></div>
+          <div class="card__image-wrap">
+            <img class="card__image" src="junoon.jpg.jpeg" alt="Couple dancing under purple and pink lighting" loading="lazy">
+          </div>
+        </div>
+        <h3 class="card__title">Junoon</h3>
+        <span class="card__badge card__badge--lavender">Dance</span>
+      </article>
+
+      <!-- Card 5: DJ Wars (centered row 2) -->
+      <article class="card" tabindex="0">
+        <div class="card__frame">
+          <div class="card__strip card__strip--wavy" aria-hidden="true"></div>
+          <div class="card__image-wrap">
+            <img class="card__image" src="dj.jpg.jpeg" alt="DJ mixing on a deck under neon magenta lighting" loading="lazy">
+          </div>
+        </div>
+        <h3 class="card__title">DJ Wars</h3>
+        <span class="card__badge card__badge--orange">DJ Battle</span>
+      </article>
+
+      <!-- Card 6: Nationals (centered row 2) -->
+      <article class="card" tabindex="0">
+        <div class="card__frame">
+          <div class="card__strip card__strip--checker" aria-hidden="true"></div>
+          <div class="card__image-wrap">
+            <img class="card__image" src="nationals.jpg.jpeg" alt="Blue concert stage with bright white spotlights and crowd silhouettes" loading="lazy">
+          </div>
+        </div>
+        <h3 class="card__title">Nationals</h3>
+        <span class="card__badge card__badge--pink">Finals</span>
+      </article>
+
+    </div>
+  </section>
+
+  <script src="eventsscript.js"></script>
+</body>
+</html>

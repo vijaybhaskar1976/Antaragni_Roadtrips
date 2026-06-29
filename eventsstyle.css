@@ -1,0 +1,363 @@
+/* ===================================================================
+   ROADTRIPS / EVENTS GALLERY — STYLESHEET
+   Vintage motorsport / racing poster aesthetic.
+   Pure black section, warm-white poster cards, golden accent rule.
+=================================================================== */
+
+:root {
+  /* ---- Color tokens ---- */
+  --color-bg: #000000;
+  --color-card: #F3F1EB;
+  --color-text: #111111;
+  --color-accent: #D8B44A; /* gold */
+
+  /* Pastel badge colors (background + border pairs) */
+  --pink-border: #E8A9C2;
+  --pink-bg: #FBEAF1;
+
+  --purple-border: #C7A6E0;
+  --purple-bg: #F3EBFA;
+
+  --mint-border: #9ED9C4;
+  --mint-bg: #EAF8F2;
+
+  --lavender-border: #B7B3E8;
+  --lavender-bg: #EFEDFB;
+
+  --orange-border: #F0B98A;
+  --orange-bg: #FCF0E2;
+
+  /* ---- Type tokens ---- */
+  --font-display: 'Anton', 'Bebas Neue', 'Oswald', sans-serif;
+  --font-label: 'Inter', 'Montserrat', sans-serif;
+
+  /* ---- Card sizing ---- */
+
+  --card-w: 190px;
+  --card-h: 290px;
+  --card-img-h: 125px;
+  --card-strip-h: 12px;
+
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-bg);
+  font-family: var(--font-label);
+}
+
+/* ===================================================================
+   SECTION SHELL
+=================================================================== */
+
+.roadtrips {
+  position: relative;
+  width: 100%;
+  background: var(--color-bg);
+  padding: 96px 24px 120px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Subtle hand-drawn racing graphics behind the cards */
+.roadtrips__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bg-stroke {
+  opacity: 0.10;
+}
+
+.bg-stroke--thin {
+  opacity: 0.07;
+}
+
+/* ===================================================================
+   HEADING
+=================================================================== */
+
+.roadtrips__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+
+.roadtrips__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roadtrips__line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-accent));
+  max-width: 220px;
+}
+
+.roadtrips__header .roadtrips__line:last-of-type {
+  background: linear-gradient(to left, transparent, var(--color-accent));
+}
+
+/* ===================================================================
+   CARD GRID
+   4 cards on row 1, 2 centered cards on row 2 — desktop.
+=================================================================== */
+
+.roadtrips__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, var(--card-w));
+  gap: 40px 36px;
+  justify-content: center;
+}
+
+/* Push the last two cards (DJ Wars, Nationals) to center on row 2 */
+.roadtrips__grid .card:nth-child(5) {
+  grid-column: 2 / 3;
+}
+
+.roadtrips__grid .card:nth-child(6) {
+  grid-column: 3 / 4;
+}
+
+/* ===================================================================
+   CARD
+=================================================================== */
+
+.card {
+  width: var(--card-w);
+  background: var(--color-card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  outline-offset: 4px;
+}
+
+.card:hover,
+.card:focus-visible,
+.card.is-active {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- Top frame: decorative racing strip + image ---- */
+
+.card__frame {
+  width: 100%;
+}
+
+.card__strip {
+  width: 100%;
+  height: var(--card-strip-h);
+}
+
+/* Strip variant 1: black & white vertical stripes (racing flag) */
+.card__strip--stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #111111 0,
+    #111111 6px,
+    #ffffff 6px,
+    #ffffff 12px
+  );
+}
+
+/* Strip variant 2: wavy black-white pattern */
+.card__strip--wavy {
+  background-image: repeating-linear-gradient(
+    115deg,
+    #111111 0,
+    #111111 5px,
+    #ffffff 5px,
+    #ffffff 10px
+  );
+}
+
+/* Strip variant 3: checkerboard pattern (classic racing flag) */
+.card__strip--checker {
+  background-image:
+    linear-gradient(45deg, #111111 25%, transparent 25%, transparent 75%, #111111 75%),
+    linear-gradient(45deg, #111111 25%, transparent 25%, transparent 75%, #111111 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  background-color: #ffffff;
+}
+
+.card__image-wrap {
+  width: 100%;
+  height: var(--card-img-h);
+  overflow: hidden;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.card:hover .card__image,
+.card:focus-visible .card__image,
+.card.is-active .card__image {
+  transform: scale(1.1);
+}
+
+/* ---- Event name ---- */
+
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: var(--color-text);
+  text-transform: uppercase;
+  text-align: left;
+  padding: 10px 10px 8px;
+}
+
+/* ---- Badge ---- */
+
+.card__badge {
+  display: inline-block;
+  margin: 0 0 12px 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid;
+  transition: box-shadow 0.45s ease, background-color 0.45s ease;
+}
+
+.card:hover .card__badge,
+.card:focus-visible .card__badge,
+.card.is-active .card__badge {
+  box-shadow: 0 0 10px currentColor;
+}
+
+.card__badge--pink {
+  color: #C3608A;
+  background: var(--pink-bg);
+  border-color: var(--pink-border);
+}
+
+.card__badge--purple {
+  color: #8A63B5;
+  background: var(--purple-bg);
+  border-color: var(--purple-border);
+}
+
+.card__badge--mint {
+  color: #4FA589;
+  background: var(--mint-bg);
+  border-color: var(--mint-border);
+}
+
+.card__badge--lavender {
+  color: #7670C9;
+  background: var(--lavender-bg);
+  border-color: var(--lavender-border);
+}
+
+.card__badge--orange {
+  color: #C7873E;
+  background: var(--orange-bg);
+  border-color: var(--orange-border);
+}
+
+/* ===================================================================
+   RESPONSIVE BEHAVIOR
+   Desktop: 4 + 2 centered. Tablet: 3 columns. Mobile: 2 columns.
+=================================================================== */
+
+@media (max-width: 1024px) {
+  .roadtrips__grid {
+    grid-template-columns: repeat(3, var(--card-w));
+  }
+
+  /* On 3-column layout, re-flow naturally: card 5 sits alone on row 2 */
+  .roadtrips__grid .card:nth-child(5) {
+    grid-column: 2 / 3;
+  }
+
+  .roadtrips__grid .card:nth-child(6) {
+    grid-column: 3 / 4;
+  }
+}
+
+@media (max-width: 680px) {
+  .roadtrips {
+    padding: 64px 16px 80px;
+  }
+
+  .roadtrips__header {
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+
+  .roadtrips__line {
+    max-width: 70px;
+  }
+
+  .roadtrips__grid {
+    grid-template-columns: repeat(2, var(--card-w));
+    gap: 28px 20px;
+  }
+
+  /* Reset explicit placements — natural 2-column flow on mobile */
+  .roadtrips__grid .card:nth-child(5),
+  .roadtrips__grid .card:nth-child(6) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --card-w: 112px;
+    --card-h: 178px;
+    --card-img-h: 75px;
+  }
+}
+
+/* ===================================================================
+   ACCESSIBILITY: respect reduced motion preference
+=================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__image,
+  .card__badge {
+    transition: none !important;
+  }
+}
